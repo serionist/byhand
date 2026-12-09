@@ -95,8 +95,9 @@ To fine-tune a style later:
 - Edit the file. Your styles are short Markdown files in `~/.byhand/styles/` (`%USERPROFILE%\.byhand\styles\` on
   Windows), and they stay on your machine.
 
-A project can have its own styles in its `.byhand/styles/` folder. See [plugin/README.md](plugin/README.md) for the
-detail on each skill and on styles.
+A project can have its own styles in its `.byhand/styles/` folder. They are read first there, and the project's
+default comes before your own styles. See [plugin/README.md](plugin/README.md) for the detail on each skill and on
+styles.
 
 ## How it works
 

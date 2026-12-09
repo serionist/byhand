@@ -50,12 +50,15 @@ Learn my styles from my sent mail and my Slack and Discord messages of the last 
 Group them by language and by who I write to, and show me each style before you save it.
 ```
 
-byhand reads no mailbox itself. Claude Code fetches the messages with the tools your session has, such as an MCP
-server for your mail or the browser. With no such tool, put the messages in a folder as files and name the folder in
-the request.
+byhand reads no mailbox itself. Claude Code fetches the messages with the tools your session has, such as the MCP
+servers for your mail and Slack, and tells you which source it could not read. With no such tool, put the messages in
+a folder as files and name the folder in the request.
 
 `/byhand:learn` leaves out any sample that reads as AI-written, writes a style for each group from your own lines
 only, and saves a style only when you say yes.
+
+This is a large job. It reads hundreds of messages, so expect it to run for ten minutes or more and to use a lot of
+tokens. For a lighter start, name one source or a shorter period.
 
 The result is a list of styles, such as:
 

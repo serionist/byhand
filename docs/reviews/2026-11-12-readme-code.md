@@ -13,14 +13,14 @@ verdict: needs-fixes
 One fresh agent read the pack (`git diff origin/main...HEAD` at `83dde54`), AGENTS.md, REVIEW.md, issue #109 and the
 README sentence by sentence, each claim against the line that makes it true. The README describes how `write` picks a
 style as PR #111 makes it, so those claims were read against #111's branch. One major, three minors: **needs-fixes**.
-The minors are fixed in `b3662e3`. The major is half answered and waits for the maintainer.
+The minors are fixed in `85a207e`. The major was half answered there, and then tried for real (Live run).
 
 | # | Sev | Where | Finding | Status |
 |---|---|---|---|---|
-| F1 | major | `README.md`, Teach it, and Use it's first lines, which send the reader there | The large request ("Learn my styles from my sent mail and my Slack and Discord messages of the last six months") is stated as fact, and no line of `learn` makes it true: `learn` takes "files the user points at or text they paste", and has no step that fetches messages or sorts them into several styles. A user with a mail tool pastes the request first, as the README says, and what happens was seen by nobody | open, half answered. Tried twice with twelve invented messages in a folder (Checks): `learn` started, grouped them into three styles, showed each and saved nothing. The README now says Claude Code fetches the messages and that a folder of files works with no tool. Fetching from a mail or chat tool is still untried: the maintainer decides whether to try it on a real mailbox or to lead with the folder |
-| F2 | minor | `README.md`, the order of `write`'s picks | Three gaps against #111: the list stopped before the fourth pick, so with the README's own table an English post is written in `friends` where the README predicted no style; the second pick left out the language, so a German mail to a friend looked like a case for `friends`; and the line under a draft comes under a style's first draft in a conversation, not each one | fixed: the fourth pick, "in the text's language", "under the first such draft". `b3662e3` |
-| F3 | minor | `README.md`, Use it, `check` | "It is for your own writing, not a detector" was gone from both READMEs, so a reader who wants to judge someone else's text takes `check` for a detector | fixed: "it is for your own writing and is no detector". `b3662e3` |
-| F4 | minor | `README.md`, the order of `write`'s picks | Those lines hold only once #111 is merged as it stands; nothing checks the order of the merges | recorded: the PR says "Merge after #111". If #111's order or its line changes before it merges, these lines are read again |
+| F1 | major | `README.md`, Teach it, and Use it's first lines, which send the reader there | The large request ("Learn my styles from my sent mail and my Slack and Discord messages of the last six months") is stated as fact, and no line of `learn` makes it true: `learn` takes "files the user points at or text they paste", and has no step that fetches messages or sorts them into several styles. A user with a mail tool pastes the request first, as the README says, and what happens was seen by nobody | fixed by trying it, on the maintainer's yes: the request as the README words it ran once against a real mailbox and Slack (Live run). `learn` started first, the session fetched the messages with its own tools, grouped them by language and reader, left out what read as AI-written, proposed styles and saved nothing. The README now says what fetches the messages, that a source with no tool is named and skipped, that a folder of files works with no tool, and how large the job is. `85a207e` and the commit after it |
+| F2 | minor | `README.md`, the order of `write`'s picks | Three gaps against #111: the list stopped before the fourth pick, so with the README's own table an English post is written in `friends` where the README predicted no style; the second pick left out the language, so a German mail to a friend looked like a case for `friends`; and the line under a draft comes under a style's first draft in a conversation, not each one | fixed: the fourth pick, "in the text's language", "under the first such draft". `85a207e` |
+| F3 | minor | `README.md`, Use it, `check` | "It is for your own writing, not a detector" was gone from both READMEs, so a reader who wants to judge someone else's text takes `check` for a detector | fixed: "it is for your own writing and is no detector". `85a207e` |
+| F4 | minor | `README.md`, the order of `write`'s picks | Those lines hold only once #111 is merged as it stands; nothing checks the order of the merges | closed: #111 merged on 9 December as the reviewer read it, and this branch is rebased on it |
 
 Refuted: "isn't meant for" text that lives with code promises too much (it promises nothing); the feedback offer
 without a style (it sits under fine-tuning a style, "in that style"); "saves a style only when you say yes" (`learn`
@@ -42,9 +42,35 @@ Not covered: implementation, catalogue-contract, plugin-contract and harness-int
 
 Improvements: none beyond the fixes.
 
+## Live run
+
+Claude Code 2.1.321, claude-fable-5-2, the plugin at 0.5.0, English and Hungarian: one run of
+`claude --plugin-dir <a copy of plugin/> -p` in an empty folder, the installed copy turned off, in the default
+permission mode. On the maintainer's yes it read their own sent mail and Slack. The session was given `Read`,
+`Skill`, `Glob`, `Grep`, `ToolSearch` and the search and read tools of a Gmail server and the Slack server; `Write`,
+`Edit`, `Bash` and every tool that sends, drafts, labels or deletes were refused to it. None of what it read is in the
+repo or the PR.
+
+The request, as the README words it: "Learn my styles from my sent mail and my Slack and Discord messages of the last
+six months. Group them by language and by who I write to, and show me each style before you save it."
+
+- `learn` started before anything was fetched, read both style indexes, then `check`'s skill and its sign files.
+- The session found the mail and Slack tools by itself: 323 mails read, 44 Slack searches, four agents of its own to
+  read the mail. It said it had no tool for Discord and read none.
+- It left out the mails that read as AI-written, and said how many and by which signs.
+- It grouped the rest by language and by reader. The machine held eleven styles already, so it proposed changes to
+  five of them and left six alone, each with its reason, where a new user would get new styles.
+- It ended on one question and saved nothing: no style file's date moved, and the folder stayed empty.
+- It ran for about 14 minutes; the session's own figure is 26.63 USD at API prices. The README's line on the job's
+  size comes from this.
+
+What it could not show: a second run; a user with no styles yet on a real mailbox (the folder runs under Checks show
+new styles for each group); Discord, or messages fetched through the browser, which the README no longer names; the
+turn in which a style is saved.
+
 ## Checks
 
-- `uv run tools/gate.py full` on `b3662e3`: 22 checks, 4,135 tests.
+- `uv run tools/gate.py full` on `85a207e`: 22 checks, 4,135 tests.
 - The large request, with files: Claude Code 2.1.321, claude-fable-5-2, the plugin as on `main` (0.4.0),
   `claude --plugin-dir plugin -p` with `--allowedTools Read,Skill,Glob`, in a folder holding twelve invented messages
   (four English mails to two customers, four English chats to two friends, four German messages to family). The
@@ -52,5 +78,4 @@ Improvements: none beyond the fixes.
   language and by who I write to, and show me each style before you save it." Two runs, the same in both: `learn`
   started, read every file, found no sample that reads as AI-written, proposed three styles (customer mail, friends,
   German family) with their excerpts, and saved nothing.
-- Not tried: the request as the README words it, which needs a tool that reads a mailbox or a chat; a second turn in
-  which a style is saved; more than twelve samples.
+- Not tried with files: a second turn in which a style is saved; more than twelve samples.

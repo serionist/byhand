@@ -19,10 +19,10 @@ byhand = "byhand.cli:main"
 dev = [
     "basedpyright==1.40.2",
     "coverage==7.18.0",
-    "import-linter==2.17",
+    "import-linter==2.18",
     "pytest==9.2.0",
     "pytest-xdist==3.9.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
 ]
 
 [tool.hatch.build.targets.wheel]
